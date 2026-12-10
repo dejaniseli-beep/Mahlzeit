@@ -28,25 +28,29 @@ ul{padding:0;margin:6px 0 0}li{list-style:none}
 </style></head><body>
 <div id="app"></div><nav id="nav"></nav>
 <script>
-// Name, kcal, Protein, Kohlenhydrate, Fett (je 100 g), CHF/kg (Richtwert), Tags: d=Milch L=laktosefreies Milchprodukt m=Fleisch f=Fisch e=Ei
+// Name, kcal, Protein, Kohlenhydrate, Fett (je 100 g), CHF/kg (Richtwert), Tags: h=reizt bei Reizdarm (high FODMAP), d=Milch L=laktosefreies Milchprodukt m=Fleisch f=Fisch e=Ei
 const F={
 haferflocken:['Haferflocken',370,13,60,7,3.5,''],haferdrink:['Haferdrink',45,1,8,1.5,2.5,''],soja:['Sojadrink',40,3.3,2,1.8,2.2,''],
 milchlf:['Laktosefreie Milch',64,3.4,4.7,3.6,2.2,'L'],quarklf:['Laktosefreier Quark',70,12,4,.3,6.5,'L'],skyrlf:['Laktosefreier Skyr',63,11,4,.2,8,'L'],
 sojajoghurt:['Sojajoghurt nature',50,4,2,2.5,6,''],erbsenprotein:['Erbsenprotein-Pulver',380,80,5,6,40,''],
-banane:['Bananen',90,1,20,.3,3,''],apfel:['Äpfel',52,.3,12,.2,3.5,''],beeren:['Beeren (TK)',45,1,10,.3,12,''],
+banane:['Bananen',90,1,20,.3,3,''],apfel:['Äpfel',52,.3,12,.2,3.5,''],beeren:['Heidelbeeren/Erdbeeren (TK)',45,1,10,.3,12,''],
 erdnuss:['Erdnussmus',600,25,12,50,12,''],mandeln:['Mandeln',600,21,7,52,22,''],walnuss:['Baumnüsse',650,15,7,65,28,''],
 ei:['Eier',143,12.5,.7,9.9,9,'e'],brot:['Vollkornbrot',230,8,42,2,4,''],wrap:['Weizen-Wraps',300,8,50,7,9,''],reiswaffeln:['Reiswaffeln',380,8,80,3,10,''],
 poulet:['Pouletbrust',110,23,0,1.5,25,'m'],pute:['Putenbrust',105,24,0,1,26,'m'],hack:['Mageres Hackfleisch',150,20,0,8,20,'m'],
 rind:['Rindsgeschnetzeltes (mager)',120,21,0,4,40,'m'],schwein:['Schweinsfilet',110,22,0,2.5,32,'m'],
 lachs:['Lachsfilet',200,20,0,13,40,'f'],forelle:['Forellenfilet',120,20,0,4,30,'f'],kabeljau:['Kabeljaufilet',82,18,0,.7,38,'f'],
 garnelen:['Crevetten',85,18,0,1,35,'f'],thon:['Thon (Dose)',110,25,0,1,24,'f'],
-tofu:['Tofu',120,13,2,7,12,''],tempeh:['Tempeh',190,19,9,11,20,''],edamame:['Edamame',120,11,9,5,14,''],
-linsen:['Linsen (gekocht)',115,9,17,.4,4,''],kichererbsen:['Kichererbsen (gekocht)',130,7,18,2.5,4,''],bohnen:['Kidneybohnen (gekocht)',110,8,15,.5,4,''],hummus:['Hummus',230,8,14,16,11,''],
+tofu:['Tofu',120,13,2,7,12,''],tempeh:['Tempeh',190,19,9,11,20,''],edamame:['Edamame',120,11,9,5,14,'h'],
+linsen:['Linsen (gekocht)',115,9,17,.4,4,'h'],kichererbsen:['Kichererbsen (gekocht)',130,7,18,2.5,4,'h'],bohnen:['Kidneybohnen (gekocht)',110,8,15,.5,4,'h'],hummus:['Hummus',230,8,14,16,11,'h'],
 reis:['Reis (roh)',350,7,78,.6,3,''],pasta:['Pasta (roh)',355,12,72,1.5,2.5,''],quinoa:['Quinoa (roh)',360,14,64,6,9,''],couscous:['Couscous (roh)',360,12,73,1.5,4,''],
 kartoffeln:['Kartoffeln',77,2,17,.1,2,''],suesskartoffeln:['Süsskartoffeln',86,1.6,20,.1,4.5,''],mais:['Mais (Dose)',85,3,16,1.2,4,''],
 brokkoli:['Brokkoli',34,2.8,7,.4,5,''],gemuese:['Pfannengemüse',35,2,6,.3,5,''],spinat:['Spinat',25,3,2,.4,7,''],paprika:['Peperoni',30,1,6,.3,6,''],
-tomaten:['Tomaten',20,1,3.5,.2,5,''],champignons:['Champignons',22,3,.5,.3,8,''],zucchetti:['Zucchetti',18,1.5,2.5,.3,3.5,''],avocado:['Avocado',160,2,9,15,9,''],
-sauce:['Tomatensauce',40,1.5,7,.5,4,''],kokos:['Kokosmilch',180,2,3,18,6,''],oel:['Olivenöl',880,0,0,100,12,'']};
+tomaten:['Tomaten',20,1,3.5,.2,5,''],champignons:['Champignons',22,3,.5,.3,8,''],zucchetti:['Zucchetti',18,1.5,2.5,.3,3.5,''],avocado:['Avocado',160,2,9,15,9,'h'],
+sauce:['Tomatensauce',40,1.5,7,.5,4,''],kokos:['Kokosmilch',180,2,3,18,6,''],oel:['Olivenöl',880,0,0,100,12,''],
+gemuesel:['Karotten/Zucchetti-Mix',30,1.3,5,.3,4.5,''],saucel:['Passierte Tomaten (ohne Zwiebel/Knoblauch)',35,1.5,6,.3,3.5,''],brotl:['Glutenfreies Brot',240,5,46,3,9,''],
+wrapl:['Mais-Tortillas',220,6,45,2.5,9,''],pastal:['Reis-/Maisnudeln (roh)',355,7,78,1.5,6,''],hirse:['Hirse (roh)',360,11,73,4,5,''],orange:['Orangen',47,.9,9,.1,3,'']};
+// Ersatz bei Reizdarm-Filter
+const SUB={gemuese:'gemuesel',sauce:'saucel',brot:'brotl',wrap:'wrapl',pasta:'pastal',couscous:'hirse',apfel:'orange',suesskartoffeln:'kartoffeln',soja:'milchlf',haferdrink:'milchlf',sojajoghurt:'skyrlf',champignons:'zucchetti'};
 // Name, Slot (0 Frühstück, 1 Mittag, 2 Abend, 3 Snack), Zutaten in g
 const M=[
 ['Porridge mit Sojadrink & Beeren',0,{haferflocken:70,soja:250,beeren:80,erdnuss:15}],
@@ -152,10 +156,11 @@ const M=[
 const T=['Frühstück','Mittagessen','Abendessen','Snack'],D=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const L={3:[0,1,2],4:[0,1,2,3],5:[0,3,1,2,3]},W={3:[.28,.36,.36],4:[.25,.33,.32,.1],5:[.22,.1,.3,.28,.1]};
 let st=(()=>{try{return JSON.parse(localStorage.getItem('mz'))}catch{return null}})()||{};
-let S=Object.assign({kcal:2800,prot:150,n:4,veg:0,vegan:0,lf:1,w:80},st.S),P=st.v==2&&st.P||[],C=st.v==2&&st.C||{},tab=0,day=0;
+let S=Object.assign({kcal:2800,prot:150,n:4,veg:0,vegan:0,lf:1,w:80,ibs:0},st.S),P=st.v==2&&st.P||[],C=st.v==2&&st.C||{},tab=0,day=0;
 const sv=()=>{try{localStorage.setItem('mz',JSON.stringify({v:2,S,P,C}))}catch{}},r0=Math.round;
-const nut=(m,s)=>{const r=[0,0,0,0];for(const k in m[2])for(let i=0;i<4;i++)r[i]+=F[k][i+1]*m[2][k]*s/100;return r};
-const ok=m=>Object.keys(m[2]).every(k=>{const t=F[k][6];return!(S.veg&&/[mf]/.test(t))&&!(S.vegan&&/[mfedL]/.test(t))&&!(S.lf&&t.includes('d'))});
+const ing=m=>{if(!S.ibs)return m[2];const o={};for(const k in m[2]){const j=SUB[k]||k;o[j]=(o[j]||0)+m[2][k]}return o};
+const nut=(m,s)=>{const r=[0,0,0,0],o=ing(m);for(const k in o)for(let i=0;i<4;i++)r[i]+=F[k][i+1]*o[k]*s/100;return r};
+const ok=m=>Object.keys(ing(m)).every(k=>{const t=F[k][6];return!(S.veg&&/[mf]/.test(t))&&!(S.vegan&&/[mfedL]/.test(t))&&!(S.lf&&t.includes('d'))&&!(S.ibs&&t.includes('h'))});
 const pool=s=>M.map((m,i)=>i).filter(i=>M[i][1]==s&&ok(M[i]));
 const fit=(i,k)=>r0(Math.min(2.2,Math.max(.5,k/nut(M[i],1)[0]))*20)/20;
 const tot=d=>d.reduce((a,[i,s])=>{const n=nut(M[i],s);return a.map((v,j)=>v+n[j])},[0,0,0,0]);
@@ -180,11 +185,11 @@ function planV(){
  if(!d)return h+`<div class="c"><p>Noch kein Plan. Unter «Ziele» kannst du zuerst Kalorien, Protein und Ernährungsform einstellen.</p><button class="p" onclick="genWeek()">Woche generieren</button></div>`;
  const n=tot(d);
  h+=`<div class="c"><div class="r"><b>${r0(n[0])} / ${S.kcal} kcal</b><span class="mu">P ${r0(n[1])} · K ${r0(n[2])} · F ${r0(n[3])} g</span></div><div class="bar"><i style="width:${Math.min(100,n[0]/S.kcal*100)}%"></i></div><div class="mu">Protein-Ziel: ${S.prot} g</div></div>`;
- d.forEach(([i,s],j)=>{const m=M[i],x=nut(m,s);h+=`<div class="c"><div class="r"><span class="mu">${T[m[1]]}</span><button onclick="swap(${j})">Tauschen</button></div><b>${m[0]}</b><div class="mu">${r0(x[0])} kcal · P ${r0(x[1])} · K ${r0(x[2])} · F ${r0(x[3])} g</div><ul>${Object.keys(m[2]).map(k=>`<li class="mu">${r0(m[2][k]*s/5)*5} g ${F[k][0]}</li>`).join('')}</ul></div>`});
+ d.forEach(([i,s],j)=>{const m=M[i],x=nut(m,s);h+=`<div class="c"><div class="r"><span class="mu">${T[m[1]]}</span><button onclick="swap(${j})">Tauschen</button></div><b>${m[0]}</b><div class="mu">${r0(x[0])} kcal · P ${r0(x[1])} · K ${r0(x[2])} · F ${r0(x[3])} g</div><ul>${Object.entries(ing(m)).map(([k,g])=>`<li class="mu">${r0(g*s/5)*5} g ${F[k][0]}</li>`).join('')}</ul></div>`});
  return h+`<div class="r"><button onclick="newDay()">Tag neu</button><button class="p" onclick="genWeek()">Woche neu</button></div>`}
 function shopV(){
  if(!P.length)return`<h1>Einkauf</h1><div class="c">Erstelle zuerst einen Wochenplan.</div>`;
- const a={};P.forEach(d=>d.forEach(([i,s])=>{for(const k in M[i][2])a[k]=(a[k]||0)+M[i][2][k]*s}));
+ const a={};P.forEach(d=>d.forEach(([i,s])=>{const o=ing(M[i]);for(const k in o)a[k]=(a[k]||0)+o[k]*s}));
  let sum=0;
  const rows=Object.keys(a).sort((x,y)=>F[x][0].localeCompare(F[y][0])).map(k=>{
   const g=a[k],p=g/1000*F[k][5],lq=k=='milch'||k=='soja';sum+=p;
@@ -195,7 +200,7 @@ function setV(){
  const ch=(k,t)=>`<label>${t}<input type="checkbox" ${S[k]?'checked':''} onchange="S.${k}=this.checked?1:0;sv()"></label>`;
  const nu=(k,t,u)=>`<label>${t}<span><input type="number" value="${S[k]}" onchange="S.${k}=+this.value;sv()"> ${u}</span></label>`;
  return`<h1>Ziele</h1><div class="c">${nu('kcal','Kalorien pro Tag','kcal')}${nu('prot','Protein pro Tag','g')}<label>Mahlzeiten pro Tag<select onchange="S.n=+this.value;sv()">${[3,4,5].map(n=>`<option ${S.n==n?'selected':''}>${n}</option>`).join('')}</select></label></div>
-<div class="c"><b>Ernährung</b>${ch('veg','Vegetarisch')}${ch('vegan','Vegan')}${ch('lf','Laktosefrei')}</div>
+<div class="c"><b>Ernährung</b>${ch('veg','Vegetarisch')}${ch('vegan','Vegan')}${ch('lf','Laktosefrei')}${ch('ibs','Reizdarm-freundlich')}<p class="mu">Reizdarm-Filter: Näherung nach dem Low-FODMAP-Prinzip. Hülsenfrüchte, Avocado und Edamame fallen weg, Weizenprodukte, Pfannengemüse-Mischungen, Sugo und Apfel werden ersetzt. Danach «Plan neu erstellen». Verträglichkeit ist individuell, bei Fragen hilft eine Ernährungsberatung.</p></div>
 <div class="c"><b>Schätzung für Muskelaufbau</b>${nu('w','Körpergewicht','kg')}<button onclick="est()">Ziele aus Gewicht berechnen</button><p class="mu">Faustregel: ca. 35 kcal und 1,8 g Protein pro kg. Passe die Werte an dich an.</p></div>
 <button class="p" onclick="genWeek();go(0)">Plan neu erstellen</button>`}
 const go=i=>{tab=i;R();scrollTo(0,0)};
